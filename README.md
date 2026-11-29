@@ -14,6 +14,25 @@ exported to `orbitmesh-official/orbitspace-java-sdk`. Public source uses standar
 `v0.x.y` tags; the private source release trigger uses `sdk-java/v0.x.y`.
 Maven Central supplies the binary, source and Javadoc JARs.
 
+## Documentation / 开发文档
+
+Start with the Developer Center to register an application and obtain a scoped
+API Token or OAuth credential. Use the Java handbook for installation, client
+configuration, Task input/replies, resumable events and verified downloads.
+
+从开发者中心了解应用接入与认证，按 Java 手册完成安装和任务交互；完整参数与响应模型可在 API 参考中查看。
+
+| Resource / 内容 | English | 中文 |
+| --- | --- | --- |
+| Developer Center / 开发者中心 | [Open](https://developer.orbitspace.dev/en/) | [打开](https://developer.orbitspace.dev/zh-CN/) |
+| Java SDK handbook / Java SDK 手册 | [Java integration guide](https://docs.orbitspace.dev/en/developers/java-sdk/) | [Java 接入指南](https://docs.orbitspace.dev/zh-CN/developers/java-sdk/) |
+| API reference / API 参考 | [Public REST APIs](https://developer.orbitspace.dev/en/reference/tasks/) | [公开 REST API](https://developer.orbitspace.dev/zh-CN/reference/tasks/) |
+| Authentication / 认证与授权 | [API Tokens & OAuth](https://docs.orbitspace.dev/en/integrations/authentication/) | [API Token 与 OAuth](https://docs.orbitspace.dev/zh-CN/integrations/authentication/) |
+| Product documentation / 产品文档 | [Documentation](https://docs.orbitspace.dev/en/) | [文档首页](https://docs.orbitspace.dev/zh-CN/) |
+
+For a runnable backend example, see [TaskExample.java](examples/TaskExample.java).
+The [SDK center](https://developer.orbitspace.dev/en/sdk/) ([中文](https://developer.orbitspace.dev/zh-CN/sdk/)) provides installation details for all official languages.
+
 ## Install
 
 Use JDK 17+ with Maven or Gradle and the standard Maven Central repository.
@@ -164,8 +183,8 @@ Worker/Host enrollment, platform administration and secret leasing are excluded.
 This is an application SDK, not a Runtime installation kit, A2A message binding,
 Webhook verifier, Android SDK or durable Inbox. Authorization policy, shared
 memory review, customer isolation and business transaction storage remain
-application responsibilities. See the bilingual handbooks and publication setup
-guide in the OrbitSpace documentation for distribution prerequisites.
+application responsibilities. See the [Java handbook](https://docs.orbitspace.dev/en/developers/java-sdk/)
+and [中文接入手册](https://docs.orbitspace.dev/zh-CN/developers/java-sdk/) for integration details.
 
 ## Reproducible generated source
 
