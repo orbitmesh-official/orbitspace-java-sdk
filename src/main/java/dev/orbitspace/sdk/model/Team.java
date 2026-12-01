@@ -40,7 +40,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
   Team.JSON_PROPERTY_LOCALE,
   Team.JSON_PROPERTY_CREATED_AT,
   Team.JSON_PROPERTY_ARCHIVED_AT,
-  Team.JSON_PROPERTY_ROLE
+  Team.JSON_PROPERTY_ROLE,
+  Team.JSON_PROPERTY_SLUG
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class Team {
@@ -71,6 +72,10 @@ public class Team {
   public static final String JSON_PROPERTY_ROLE = "role";
   @jakarta.annotation.Nullable
   private String role;
+
+  public static final String JSON_PROPERTY_SLUG = "slug";
+  @jakarta.annotation.Nullable
+  private String slug;
 
   public Team() { 
   }
@@ -243,6 +248,30 @@ public class Team {
   }
 
 
+  public Team slug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+    return this;
+  }
+
+  /**
+   * Get slug
+   * @return slug
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSlug() {
+    return slug;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSlug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+  }
+
+
   /**
    * Return true if this Team object is equal to o.
    */
@@ -261,12 +290,13 @@ public class Team {
         Objects.equals(this.locale, team.locale) &&
         Objects.equals(this.createdAt, team.createdAt) &&
         Objects.equals(this.archivedAt, team.archivedAt) &&
-        Objects.equals(this.role, team.role);
+        Objects.equals(this.role, team.role) &&
+        Objects.equals(this.slug, team.slug);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, locale, createdAt, archivedAt, role);
+    return Objects.hash(id, name, description, locale, createdAt, archivedAt, role, slug);
   }
 
   @Override
@@ -280,6 +310,7 @@ public class Team {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    archivedAt: ").append(toIndentedString(archivedAt)).append("\n");
     sb.append("    role: ").append(toIndentedString(role)).append("\n");
+    sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -357,6 +388,11 @@ public class Team {
     // add `role` to the URL query string
     if (getRole() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%srole%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRole()))));
+    }
+
+    // add `slug` to the URL query string
+    if (getSlug() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sslug%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSlug()))));
     }
 
     return joiner.toString();

@@ -35,7 +35,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
 @JsonPropertyOrder({
   UpdateTeamRequest.JSON_PROPERTY_NAME,
   UpdateTeamRequest.JSON_PROPERTY_DESCRIPTION,
-  UpdateTeamRequest.JSON_PROPERTY_LOCALE
+  UpdateTeamRequest.JSON_PROPERTY_LOCALE,
+  UpdateTeamRequest.JSON_PROPERTY_SLUG
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class UpdateTeamRequest {
@@ -50,6 +51,10 @@ public class UpdateTeamRequest {
   public static final String JSON_PROPERTY_LOCALE = "locale";
   @jakarta.annotation.Nullable
   private String locale;
+
+  public static final String JSON_PROPERTY_SLUG = "slug";
+  @jakarta.annotation.Nullable
+  private String slug;
 
   public UpdateTeamRequest() { 
   }
@@ -126,6 +131,30 @@ public class UpdateTeamRequest {
   }
 
 
+  public UpdateTeamRequest slug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+    return this;
+  }
+
+  /**
+   * Get slug
+   * @return slug
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSlug() {
+    return slug;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSlug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+  }
+
+
   /**
    * Return true if this UpdateTeamRequest object is equal to o.
    */
@@ -140,12 +169,13 @@ public class UpdateTeamRequest {
     UpdateTeamRequest updateTeamRequest = (UpdateTeamRequest) o;
     return Objects.equals(this.name, updateTeamRequest.name) &&
         Objects.equals(this.description, updateTeamRequest.description) &&
-        Objects.equals(this.locale, updateTeamRequest.locale);
+        Objects.equals(this.locale, updateTeamRequest.locale) &&
+        Objects.equals(this.slug, updateTeamRequest.slug);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, locale);
+    return Objects.hash(name, description, locale, slug);
   }
 
   @Override
@@ -155,6 +185,7 @@ public class UpdateTeamRequest {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    locale: ").append(toIndentedString(locale)).append("\n");
+    sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -212,6 +243,11 @@ public class UpdateTeamRequest {
     // add `locale` to the URL query string
     if (getLocale() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%slocale%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocale()))));
+    }
+
+    // add `slug` to the URL query string
+    if (getSlug() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sslug%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSlug()))));
     }
 
     return joiner.toString();

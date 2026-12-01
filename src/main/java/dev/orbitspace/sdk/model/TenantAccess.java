@@ -40,7 +40,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
   TenantAccess.JSON_PROPERTY_LOCALE,
   TenantAccess.JSON_PROPERTY_ROLE,
   TenantAccess.JSON_PROPERTY_MEMBERSHIP_ID,
-  TenantAccess.JSON_PROPERTY_PERMISSIONS
+  TenantAccess.JSON_PROPERTY_PERMISSIONS,
+  TenantAccess.JSON_PROPERTY_SLUG
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class TenantAccess {
@@ -67,6 +68,10 @@ public class TenantAccess {
   public static final String JSON_PROPERTY_PERMISSIONS = "permissions";
   @jakarta.annotation.Nullable
   private List<String> permissions;
+
+  public static final String JSON_PROPERTY_SLUG = "slug";
+  @jakarta.annotation.Nullable
+  private String slug;
 
   public TenantAccess() { 
   }
@@ -223,6 +228,30 @@ public class TenantAccess {
   }
 
 
+  public TenantAccess slug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+    return this;
+  }
+
+  /**
+   * Globally unique short identifier; name is a non-unique display name. API resource references continue to use id (UUID).
+   * @return slug
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSlug() {
+    return slug;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSlug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+  }
+
+
   /**
    * Return true if this TenantAccess object is equal to o.
    */
@@ -240,12 +269,13 @@ public class TenantAccess {
         Objects.equals(this.locale, tenantAccess.locale) &&
         Objects.equals(this.role, tenantAccess.role) &&
         Objects.equals(this.membershipId, tenantAccess.membershipId) &&
-        Objects.equals(this.permissions, tenantAccess.permissions);
+        Objects.equals(this.permissions, tenantAccess.permissions) &&
+        Objects.equals(this.slug, tenantAccess.slug);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, locale, role, membershipId, permissions);
+    return Objects.hash(id, name, locale, role, membershipId, permissions, slug);
   }
 
   @Override
@@ -258,6 +288,7 @@ public class TenantAccess {
     sb.append("    role: ").append(toIndentedString(role)).append("\n");
     sb.append("    membershipId: ").append(toIndentedString(membershipId)).append("\n");
     sb.append("    permissions: ").append(toIndentedString(permissions)).append("\n");
+    sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -334,6 +365,11 @@ public class TenantAccess {
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
             ApiClient.urlEncode(ApiClient.valueToString(getPermissions().get(i)))));
       }
+    }
+
+    // add `slug` to the URL query string
+    if (getSlug() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sslug%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSlug()))));
     }
 
     return joiner.toString();

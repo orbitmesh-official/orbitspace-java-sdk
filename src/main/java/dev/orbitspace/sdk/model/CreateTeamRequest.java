@@ -35,7 +35,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
 @JsonPropertyOrder({
   CreateTeamRequest.JSON_PROPERTY_NAME,
   CreateTeamRequest.JSON_PROPERTY_DESCRIPTION,
-  CreateTeamRequest.JSON_PROPERTY_LOCALE
+  CreateTeamRequest.JSON_PROPERTY_LOCALE,
+  CreateTeamRequest.JSON_PROPERTY_SLUG
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class CreateTeamRequest {
@@ -50,6 +51,10 @@ public class CreateTeamRequest {
   public static final String JSON_PROPERTY_LOCALE = "locale";
   @jakarta.annotation.Nullable
   private String locale;
+
+  public static final String JSON_PROPERTY_SLUG = "slug";
+  @jakarta.annotation.Nullable
+  private String slug;
 
   public CreateTeamRequest() { 
   }
@@ -126,6 +131,30 @@ public class CreateTeamRequest {
   }
 
 
+  public CreateTeamRequest slug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+    return this;
+  }
+
+  /**
+   * Get slug
+   * @return slug
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSlug() {
+    return slug;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SLUG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSlug(@jakarta.annotation.Nullable String slug) {
+    this.slug = slug;
+  }
+
+
   /**
    * Return true if this CreateTeamRequest object is equal to o.
    */
@@ -140,12 +169,13 @@ public class CreateTeamRequest {
     CreateTeamRequest createTeamRequest = (CreateTeamRequest) o;
     return Objects.equals(this.name, createTeamRequest.name) &&
         Objects.equals(this.description, createTeamRequest.description) &&
-        Objects.equals(this.locale, createTeamRequest.locale);
+        Objects.equals(this.locale, createTeamRequest.locale) &&
+        Objects.equals(this.slug, createTeamRequest.slug);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, locale);
+    return Objects.hash(name, description, locale, slug);
   }
 
   @Override
@@ -155,6 +185,7 @@ public class CreateTeamRequest {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    locale: ").append(toIndentedString(locale)).append("\n");
+    sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -212,6 +243,11 @@ public class CreateTeamRequest {
     // add `locale` to the URL query string
     if (getLocale() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%slocale%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLocale()))));
+    }
+
+    // add `slug` to the URL query string
+    if (getSlug() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sslug%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSlug()))));
     }
 
     return joiner.toString();
