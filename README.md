@@ -1,7 +1,7 @@
 # OrbitSpace Java SDK
 
 Java 17+ REST/SSE client for product backends. Maven coordinates:
-`dev.orbitspace:orbitspace-sdk:0.2.0`.
+`dev.orbitspace:orbitspace-sdk:0.3.0`.
 
 Stable packages are distributed through Maven Central. The publication workflow
 verifies public package bytes before declaring a release complete. A source tag
@@ -43,7 +43,7 @@ Maven:
 <dependency>
   <groupId>dev.orbitspace</groupId>
   <artifactId>orbitspace-sdk</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 
@@ -51,7 +51,7 @@ Gradle:
 
 ```kotlin
 repositories { mavenCentral() }
-dependencies { implementation("dev.orbitspace:orbitspace-sdk:0.2.0") }
+dependencies { implementation("dev.orbitspace:orbitspace-sdk:0.3.0") }
 ```
 
 [Registry versions](https://central.sonatype.com/artifact/dev.orbitspace/orbitspace-sdk/versions)

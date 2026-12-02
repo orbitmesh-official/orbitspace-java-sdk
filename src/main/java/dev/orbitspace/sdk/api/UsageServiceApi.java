@@ -18,10 +18,12 @@ import dev.orbitspace.sdk.generated.ApiResponse;
 import dev.orbitspace.sdk.generated.Configuration;
 import dev.orbitspace.sdk.generated.Pair;
 
+import dev.orbitspace.sdk.model.CommercialStatus;
 import dev.orbitspace.sdk.model.CreateInvoiceExportRequest;
 import dev.orbitspace.sdk.model.DeliverInvoiceExportRequest;
 import dev.orbitspace.sdk.model.GoalModelFinancials;
 import dev.orbitspace.sdk.model.InvoiceExport;
+import dev.orbitspace.sdk.model.ListCommercialExecutionsResponse;
 import dev.orbitspace.sdk.model.ListInvoiceExportEntriesResponse;
 import dev.orbitspace.sdk.model.ListInvoiceExportsResponse;
 import dev.orbitspace.sdk.model.ListModelFinancialEntriesResponse;
@@ -427,6 +429,115 @@ public class UsageServiceApi {
     } catch (IOException e) {
       throw new ApiException(e);
     }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @return CommercialStatus
+   * @throws ApiException if fails to make API call
+   */
+  public CommercialStatus usageServiceGetCommercialStatus() throws ApiException {
+    return usageServiceGetCommercialStatus(null);
+  }
+
+  /**
+   * 
+   * 
+   * @param headers Optional headers to include in the request
+   * @return CommercialStatus
+   * @throws ApiException if fails to make API call
+   */
+  public CommercialStatus usageServiceGetCommercialStatus(Map<String, String> headers) throws ApiException {
+    ApiResponse<CommercialStatus> localVarResponse = usageServiceGetCommercialStatusWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @return ApiResponse&lt;CommercialStatus&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<CommercialStatus> usageServiceGetCommercialStatusWithHttpInfo() throws ApiException {
+    return usageServiceGetCommercialStatusWithHttpInfo(null);
+  }
+
+  /**
+   * 
+   * 
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;CommercialStatus&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<CommercialStatus> usageServiceGetCommercialStatusWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceGetCommercialStatusRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceGetCommercialStatus", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<CommercialStatus>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        CommercialStatus responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<CommercialStatus>() {});
+        
+
+        return new ApiResponse<CommercialStatus>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceGetCommercialStatusRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/commercial";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
@@ -1330,6 +1441,140 @@ public class UsageServiceApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.resource_type", filterResourceType));
     localVarQueryParameterBaseName = "filter.resource_id";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.resource_id", filterResourceId));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ListCommercialExecutionsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListCommercialExecutionsResponse usageServiceListCommercialExecutions(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return usageServiceListCommercialExecutions(pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ListCommercialExecutionsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListCommercialExecutionsResponse usageServiceListCommercialExecutions(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListCommercialExecutionsResponse> localVarResponse = usageServiceListCommercialExecutionsWithHttpInfo(pageSize, pageToken, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ApiResponse&lt;ListCommercialExecutionsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListCommercialExecutionsResponse> usageServiceListCommercialExecutionsWithHttpInfo(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return usageServiceListCommercialExecutionsWithHttpInfo(pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ListCommercialExecutionsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListCommercialExecutionsResponse> usageServiceListCommercialExecutionsWithHttpInfo(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceListCommercialExecutionsRequestBuilder(pageSize, pageToken, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceListCommercialExecutions", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ListCommercialExecutionsResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ListCommercialExecutionsResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ListCommercialExecutionsResponse>() {});
+        
+
+        return new ApiResponse<ListCommercialExecutionsResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceListCommercialExecutionsRequestBuilder(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/executions";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "page_size";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_size", pageSize));
+    localVarQueryParameterBaseName = "page_token";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_token", pageToken));
 
     if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
       StringJoiner queryJoiner = new StringJoiner("&");
