@@ -3,16 +3,10 @@
 Java 17+ REST/SSE client for product backends. Maven coordinates:
 `dev.orbitspace:orbitspace-sdk:0.3.0`.
 
-Stable packages are distributed through Maven Central. The publication workflow
-verifies public package bytes before declaring a release complete. A source tag
-can appear before registry propagation finishes; check the registry for the
-version you need, or build from source.
-
-This directory is the authoritative source in the OrbitSpace repository. Only
-allowlisted SDK source, tests, examples, public contracts and build files are
-exported to `orbitmesh-official/orbitspace-java-sdk`. Public source uses standard
-`v0.x.y` tags; the private source release trigger uses `sdk-java/v0.x.y`.
-Maven Central supplies the binary, source and Javadoc JARs.
+Install stable packages from Maven Central, which supplies the binary, source
+and Javadoc JARs. Check the registry for the version you need, or build from the
+[SDK repository](https://github.com/orbitmesh-official/orbitspace-java-sdk)
+using its standard `v0.x.y` source tags.
 
 ## Documentation / 开发文档
 
