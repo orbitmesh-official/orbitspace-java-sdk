@@ -35,7 +35,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
 @JsonPropertyOrder({
   CreateWorkspaceRequest.JSON_PROPERTY_POLICY_SCOPE_ID,
   CreateWorkspaceRequest.JSON_PROPERTY_NAME,
-  CreateWorkspaceRequest.JSON_PROPERTY_DESCRIPTION
+  CreateWorkspaceRequest.JSON_PROPERTY_DESCRIPTION,
+  CreateWorkspaceRequest.JSON_PROPERTY_IDEMPOTENCY_KEY
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class CreateWorkspaceRequest {
@@ -50,6 +51,10 @@ public class CreateWorkspaceRequest {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   @jakarta.annotation.Nullable
   private String description;
+
+  public static final String JSON_PROPERTY_IDEMPOTENCY_KEY = "idempotency_key";
+  @jakarta.annotation.Nullable
+  private String idempotencyKey;
 
   public CreateWorkspaceRequest() { 
   }
@@ -126,6 +131,30 @@ public class CreateWorkspaceRequest {
   }
 
 
+  public CreateWorkspaceRequest idempotencyKey(@jakarta.annotation.Nullable String idempotencyKey) {
+    this.idempotencyKey = idempotencyKey;
+    return this;
+  }
+
+  /**
+   * Optional caller key, scoped to the authenticated tenant and creator.  Replaying the same content returns the original Workspace and Worktree.  Changing content under a used key returns a conflict.
+   * @return idempotencyKey
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_IDEMPOTENCY_KEY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getIdempotencyKey() {
+    return idempotencyKey;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_IDEMPOTENCY_KEY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setIdempotencyKey(@jakarta.annotation.Nullable String idempotencyKey) {
+    this.idempotencyKey = idempotencyKey;
+  }
+
+
   /**
    * Return true if this CreateWorkspaceRequest object is equal to o.
    */
@@ -140,12 +169,13 @@ public class CreateWorkspaceRequest {
     CreateWorkspaceRequest createWorkspaceRequest = (CreateWorkspaceRequest) o;
     return Objects.equals(this.policyScopeId, createWorkspaceRequest.policyScopeId) &&
         Objects.equals(this.name, createWorkspaceRequest.name) &&
-        Objects.equals(this.description, createWorkspaceRequest.description);
+        Objects.equals(this.description, createWorkspaceRequest.description) &&
+        Objects.equals(this.idempotencyKey, createWorkspaceRequest.idempotencyKey);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(policyScopeId, name, description);
+    return Objects.hash(policyScopeId, name, description, idempotencyKey);
   }
 
   @Override
@@ -155,6 +185,7 @@ public class CreateWorkspaceRequest {
     sb.append("    policyScopeId: ").append(toIndentedString(policyScopeId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    idempotencyKey: ").append(toIndentedString(idempotencyKey)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -212,6 +243,11 @@ public class CreateWorkspaceRequest {
     // add `description` to the URL query string
     if (getDescription() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sdescription%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDescription()))));
+    }
+
+    // add `idempotency_key` to the URL query string
+    if (getIdempotencyKey() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sidempotency_key%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getIdempotencyKey()))));
     }
 
     return joiner.toString();

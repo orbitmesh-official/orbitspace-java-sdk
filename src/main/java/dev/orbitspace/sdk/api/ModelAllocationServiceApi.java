@@ -20,9 +20,11 @@ import dev.orbitspace.sdk.generated.Pair;
 
 import dev.orbitspace.sdk.model.ListModelAllocationsResponse;
 import dev.orbitspace.sdk.model.ModelAllocation;
+import dev.orbitspace.sdk.model.ModelConnectionTestResult;
 import dev.orbitspace.sdk.model.MutateModelAllocationRequest;
 import dev.orbitspace.sdk.model.ProblemDetails;
 import dev.orbitspace.sdk.model.PublishModelAllocationRequest;
+import dev.orbitspace.sdk.model.TestModelAllocationRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -695,6 +697,138 @@ public class ModelAllocationServiceApi {
 
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(publishModelAllocationRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * One explicit, bounded inference request using the saved tenant credential.  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+   * @param id  (required)
+   * @param testModelAllocationRequest  (required)
+   * @return ModelConnectionTestResult
+   * @throws ApiException if fails to make API call
+   */
+  public ModelConnectionTestResult modelAllocationServiceTestModelAllocation(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull TestModelAllocationRequest testModelAllocationRequest) throws ApiException {
+    return modelAllocationServiceTestModelAllocation(id, testModelAllocationRequest, null);
+  }
+
+  /**
+   * 
+   * One explicit, bounded inference request using the saved tenant credential.  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+   * @param id  (required)
+   * @param testModelAllocationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ModelConnectionTestResult
+   * @throws ApiException if fails to make API call
+   */
+  public ModelConnectionTestResult modelAllocationServiceTestModelAllocation(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull TestModelAllocationRequest testModelAllocationRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<ModelConnectionTestResult> localVarResponse = modelAllocationServiceTestModelAllocationWithHttpInfo(id, testModelAllocationRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * One explicit, bounded inference request using the saved tenant credential.  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+   * @param id  (required)
+   * @param testModelAllocationRequest  (required)
+   * @return ApiResponse&lt;ModelConnectionTestResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ModelConnectionTestResult> modelAllocationServiceTestModelAllocationWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull TestModelAllocationRequest testModelAllocationRequest) throws ApiException {
+    return modelAllocationServiceTestModelAllocationWithHttpInfo(id, testModelAllocationRequest, null);
+  }
+
+  /**
+   * 
+   * One explicit, bounded inference request using the saved tenant credential.  Tests API connectivity, not Worker/Host readiness or engine compatibility.
+   * @param id  (required)
+   * @param testModelAllocationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ModelConnectionTestResult&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ModelConnectionTestResult> modelAllocationServiceTestModelAllocationWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull TestModelAllocationRequest testModelAllocationRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = modelAllocationServiceTestModelAllocationRequestBuilder(id, testModelAllocationRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("modelAllocationServiceTestModelAllocation", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ModelConnectionTestResult>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ModelConnectionTestResult responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ModelConnectionTestResult>() {});
+        
+
+        return new ApiResponse<ModelConnectionTestResult>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder modelAllocationServiceTestModelAllocationRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull TestModelAllocationRequest testModelAllocationRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling modelAllocationServiceTestModelAllocation");
+    }
+    // verify the required parameter 'testModelAllocationRequest' is set
+    if (testModelAllocationRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'testModelAllocationRequest' when calling modelAllocationServiceTestModelAllocation");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/model-allocations/{id}:test"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(testModelAllocationRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);

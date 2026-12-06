@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import dev.orbitspace.sdk.model.TenantPlanSummary;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -41,7 +42,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
   TenantAccess.JSON_PROPERTY_ROLE,
   TenantAccess.JSON_PROPERTY_MEMBERSHIP_ID,
   TenantAccess.JSON_PROPERTY_PERMISSIONS,
-  TenantAccess.JSON_PROPERTY_SLUG
+  TenantAccess.JSON_PROPERTY_SLUG,
+  TenantAccess.JSON_PROPERTY_PLAN
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class TenantAccess {
@@ -72,6 +74,10 @@ public class TenantAccess {
   public static final String JSON_PROPERTY_SLUG = "slug";
   @jakarta.annotation.Nullable
   private String slug;
+
+  public static final String JSON_PROPERTY_PLAN = "plan";
+  @jakarta.annotation.Nullable
+  private TenantPlanSummary plan;
 
   public TenantAccess() { 
   }
@@ -252,6 +258,30 @@ public class TenantAccess {
   }
 
 
+  public TenantAccess plan(@jakarta.annotation.Nullable TenantPlanSummary plan) {
+    this.plan = plan;
+    return this;
+  }
+
+  /**
+   * Current effective subscription summary, visible to active team members.  Omitted by older servers. Detailed limits and usage require usage:read.
+   * @return plan
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PLAN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TenantPlanSummary getPlan() {
+    return plan;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PLAN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPlan(@jakarta.annotation.Nullable TenantPlanSummary plan) {
+    this.plan = plan;
+  }
+
+
   /**
    * Return true if this TenantAccess object is equal to o.
    */
@@ -270,12 +300,13 @@ public class TenantAccess {
         Objects.equals(this.role, tenantAccess.role) &&
         Objects.equals(this.membershipId, tenantAccess.membershipId) &&
         Objects.equals(this.permissions, tenantAccess.permissions) &&
-        Objects.equals(this.slug, tenantAccess.slug);
+        Objects.equals(this.slug, tenantAccess.slug) &&
+        Objects.equals(this.plan, tenantAccess.plan);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, locale, role, membershipId, permissions, slug);
+    return Objects.hash(id, name, locale, role, membershipId, permissions, slug, plan);
   }
 
   @Override
@@ -289,6 +320,7 @@ public class TenantAccess {
     sb.append("    membershipId: ").append(toIndentedString(membershipId)).append("\n");
     sb.append("    permissions: ").append(toIndentedString(permissions)).append("\n");
     sb.append("    slug: ").append(toIndentedString(slug)).append("\n");
+    sb.append("    plan: ").append(toIndentedString(plan)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -370,6 +402,11 @@ public class TenantAccess {
     // add `slug` to the URL query string
     if (getSlug() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sslug%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSlug()))));
+    }
+
+    // add `plan` to the URL query string
+    if (getPlan() != null) {
+      joiner.add(getPlan().toUrlQueryString(prefix + "plan" + suffix));
     }
 
     return joiner.toString();

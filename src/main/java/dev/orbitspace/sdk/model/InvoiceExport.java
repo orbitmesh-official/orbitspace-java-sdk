@@ -26,6 +26,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import dev.orbitspace.sdk.model.InvoiceLineItem;
 import dev.orbitspace.sdk.model.InvoiceModelFinancials;
+import dev.orbitspace.sdk.model.InvoiceRuntimeFinancials;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -57,7 +58,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
   InvoiceExport.JSON_PROPERTY_LAST_ERROR,
   InvoiceExport.JSON_PROPERTY_CREATED_AT,
   InvoiceExport.JSON_PROPERTY_UPDATED_AT,
-  InvoiceExport.JSON_PROPERTY_MODEL_FINANCIALS
+  InvoiceExport.JSON_PROPERTY_MODEL_FINANCIALS,
+  InvoiceExport.JSON_PROPERTY_RUNTIME_FINANCIALS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class InvoiceExport {
@@ -140,6 +142,10 @@ public class InvoiceExport {
   public static final String JSON_PROPERTY_MODEL_FINANCIALS = "model_financials";
   @jakarta.annotation.Nullable
   private InvoiceModelFinancials modelFinancials;
+
+  public static final String JSON_PROPERTY_RUNTIME_FINANCIALS = "runtime_financials";
+  @jakarta.annotation.Nullable
+  private InvoiceRuntimeFinancials runtimeFinancials;
 
   public InvoiceExport() { 
   }
@@ -632,6 +638,30 @@ public class InvoiceExport {
   }
 
 
+  public InvoiceExport runtimeFinancials(@jakarta.annotation.Nullable InvoiceRuntimeFinancials runtimeFinancials) {
+    this.runtimeFinancials = runtimeFinancials;
+    return this;
+  }
+
+  /**
+   * Get runtimeFinancials
+   * @return runtimeFinancials
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_RUNTIME_FINANCIALS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public InvoiceRuntimeFinancials getRuntimeFinancials() {
+    return runtimeFinancials;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_RUNTIME_FINANCIALS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRuntimeFinancials(@jakarta.annotation.Nullable InvoiceRuntimeFinancials runtimeFinancials) {
+    this.runtimeFinancials = runtimeFinancials;
+  }
+
+
   /**
    * Return true if this InvoiceExport object is equal to o.
    */
@@ -663,12 +693,13 @@ public class InvoiceExport {
         Objects.equals(this.lastError, invoiceExport.lastError) &&
         Objects.equals(this.createdAt, invoiceExport.createdAt) &&
         Objects.equals(this.updatedAt, invoiceExport.updatedAt) &&
-        Objects.equals(this.modelFinancials, invoiceExport.modelFinancials);
+        Objects.equals(this.modelFinancials, invoiceExport.modelFinancials) &&
+        Objects.equals(this.runtimeFinancials, invoiceExport.runtimeFinancials);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, tenantId, createdBy, periodStart, periodEnd, ledgerCutoff, provider, state, ledgerEntryCount, ledgerManifestDigest, lineItems, deliveryAttempts, availableAt, providerInvoiceId, deliveredAt, deliveryFailedAt, lastError, createdAt, updatedAt, modelFinancials);
+    return Objects.hash(id, tenantId, createdBy, periodStart, periodEnd, ledgerCutoff, provider, state, ledgerEntryCount, ledgerManifestDigest, lineItems, deliveryAttempts, availableAt, providerInvoiceId, deliveredAt, deliveryFailedAt, lastError, createdAt, updatedAt, modelFinancials, runtimeFinancials);
   }
 
   @Override
@@ -695,6 +726,7 @@ public class InvoiceExport {
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    modelFinancials: ").append(toIndentedString(modelFinancials)).append("\n");
+    sb.append("    runtimeFinancials: ").append(toIndentedString(runtimeFinancials)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -842,6 +874,11 @@ public class InvoiceExport {
     // add `model_financials` to the URL query string
     if (getModelFinancials() != null) {
       joiner.add(getModelFinancials().toUrlQueryString(prefix + "model_financials" + suffix));
+    }
+
+    // add `runtime_financials` to the URL query string
+    if (getRuntimeFinancials() != null) {
+      joiner.add(getRuntimeFinancials().toUrlQueryString(prefix + "runtime_financials" + suffix));
     }
 
     return joiner.toString();

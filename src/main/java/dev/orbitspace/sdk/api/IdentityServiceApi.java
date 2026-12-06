@@ -22,17 +22,21 @@ import dev.orbitspace.sdk.model.APIToken;
 import dev.orbitspace.sdk.model.APITokenPolicy;
 import dev.orbitspace.sdk.model.AcceptTeamInvitationRequest;
 import dev.orbitspace.sdk.model.ArchiveTeamRequest;
+import dev.orbitspace.sdk.model.CancelTeamOrderRequest;
 import dev.orbitspace.sdk.model.CreateAPITokenRequest;
 import dev.orbitspace.sdk.model.CreateAPITokenResponse;
 import dev.orbitspace.sdk.model.CreateServiceAccountAPITokenRequest;
 import dev.orbitspace.sdk.model.CreateServiceAccountRequest;
 import dev.orbitspace.sdk.model.CreateTeamInvitationRequest;
+import dev.orbitspace.sdk.model.CreateTeamOrderRequest;
 import dev.orbitspace.sdk.model.CreateTeamRequest;
 import dev.orbitspace.sdk.model.Identity;
 import dev.orbitspace.sdk.model.IdentityAccess;
 import dev.orbitspace.sdk.model.ListAPITokensResponse;
 import dev.orbitspace.sdk.model.ListMyTenantsResponse;
+import dev.orbitspace.sdk.model.ListTeamCreationPlansResponse;
 import dev.orbitspace.sdk.model.ListTeamInvitationsResponse;
+import dev.orbitspace.sdk.model.ListTeamOrdersResponse;
 import dev.orbitspace.sdk.model.ListTenantMembersResponse;
 import dev.orbitspace.sdk.model.ProblemDetails;
 import dev.orbitspace.sdk.model.ProvisionIdentityRequest;
@@ -43,6 +47,7 @@ import dev.orbitspace.sdk.model.RevokeTeamInvitationRequest;
 import dev.orbitspace.sdk.model.Team;
 import dev.orbitspace.sdk.model.TeamInvitation;
 import dev.orbitspace.sdk.model.TeamInvitationDelivery;
+import dev.orbitspace.sdk.model.TeamOrder;
 import dev.orbitspace.sdk.model.TenantAccess;
 import dev.orbitspace.sdk.model.TenantMember;
 import dev.orbitspace.sdk.model.TransferTeamOwnershipRequest;
@@ -424,6 +429,138 @@ public class IdentityServiceApi {
 
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(archiveTeamRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param cancelTeamOrderRequest  (required)
+   * @return TeamOrder
+   * @throws ApiException if fails to make API call
+   */
+  public TeamOrder identityServiceCancelTeamOrder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull CancelTeamOrderRequest cancelTeamOrderRequest) throws ApiException {
+    return identityServiceCancelTeamOrder(id, cancelTeamOrderRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param cancelTeamOrderRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return TeamOrder
+   * @throws ApiException if fails to make API call
+   */
+  public TeamOrder identityServiceCancelTeamOrder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull CancelTeamOrderRequest cancelTeamOrderRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<TeamOrder> localVarResponse = identityServiceCancelTeamOrderWithHttpInfo(id, cancelTeamOrderRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param cancelTeamOrderRequest  (required)
+   * @return ApiResponse&lt;TeamOrder&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<TeamOrder> identityServiceCancelTeamOrderWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull CancelTeamOrderRequest cancelTeamOrderRequest) throws ApiException {
+    return identityServiceCancelTeamOrderWithHttpInfo(id, cancelTeamOrderRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param cancelTeamOrderRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;TeamOrder&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<TeamOrder> identityServiceCancelTeamOrderWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull CancelTeamOrderRequest cancelTeamOrderRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = identityServiceCancelTeamOrderRequestBuilder(id, cancelTeamOrderRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("identityServiceCancelTeamOrder", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<TeamOrder>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        TeamOrder responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<TeamOrder>() {});
+        
+
+        return new ApiResponse<TeamOrder>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder identityServiceCancelTeamOrderRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull CancelTeamOrderRequest cancelTeamOrderRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling identityServiceCancelTeamOrder");
+    }
+    // verify the required parameter 'cancelTeamOrderRequest' is set
+    if (cancelTeamOrderRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'cancelTeamOrderRequest' when calling identityServiceCancelTeamOrder");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/account/team-orders/{id}:cancel"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(cancelTeamOrderRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1048,6 +1185,129 @@ public class IdentityServiceApi {
 
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(createTeamInvitationRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param createTeamOrderRequest  (required)
+   * @return TeamOrder
+   * @throws ApiException if fails to make API call
+   */
+  public TeamOrder identityServiceCreateTeamOrder(@jakarta.annotation.Nonnull CreateTeamOrderRequest createTeamOrderRequest) throws ApiException {
+    return identityServiceCreateTeamOrder(createTeamOrderRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param createTeamOrderRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return TeamOrder
+   * @throws ApiException if fails to make API call
+   */
+  public TeamOrder identityServiceCreateTeamOrder(@jakarta.annotation.Nonnull CreateTeamOrderRequest createTeamOrderRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<TeamOrder> localVarResponse = identityServiceCreateTeamOrderWithHttpInfo(createTeamOrderRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param createTeamOrderRequest  (required)
+   * @return ApiResponse&lt;TeamOrder&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<TeamOrder> identityServiceCreateTeamOrderWithHttpInfo(@jakarta.annotation.Nonnull CreateTeamOrderRequest createTeamOrderRequest) throws ApiException {
+    return identityServiceCreateTeamOrderWithHttpInfo(createTeamOrderRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param createTeamOrderRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;TeamOrder&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<TeamOrder> identityServiceCreateTeamOrderWithHttpInfo(@jakarta.annotation.Nonnull CreateTeamOrderRequest createTeamOrderRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = identityServiceCreateTeamOrderRequestBuilder(createTeamOrderRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("identityServiceCreateTeamOrder", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<TeamOrder>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        TeamOrder responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<TeamOrder>() {});
+        
+
+        return new ApiResponse<TeamOrder>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder identityServiceCreateTeamOrderRequestBuilder(@jakarta.annotation.Nonnull CreateTeamOrderRequest createTeamOrderRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'createTeamOrderRequest' is set
+    if (createTeamOrderRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'createTeamOrderRequest' when calling identityServiceCreateTeamOrder");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/account/team-orders";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(createTeamOrderRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
@@ -1852,6 +2112,115 @@ public class IdentityServiceApi {
   /**
    * 
    * 
+   * @return ListTeamCreationPlansResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListTeamCreationPlansResponse identityServiceListTeamCreationPlans() throws ApiException {
+    return identityServiceListTeamCreationPlans(null);
+  }
+
+  /**
+   * 
+   * 
+   * @param headers Optional headers to include in the request
+   * @return ListTeamCreationPlansResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListTeamCreationPlansResponse identityServiceListTeamCreationPlans(Map<String, String> headers) throws ApiException {
+    ApiResponse<ListTeamCreationPlansResponse> localVarResponse = identityServiceListTeamCreationPlansWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @return ApiResponse&lt;ListTeamCreationPlansResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListTeamCreationPlansResponse> identityServiceListTeamCreationPlansWithHttpInfo() throws ApiException {
+    return identityServiceListTeamCreationPlansWithHttpInfo(null);
+  }
+
+  /**
+   * 
+   * 
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ListTeamCreationPlansResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListTeamCreationPlansResponse> identityServiceListTeamCreationPlansWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = identityServiceListTeamCreationPlansRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("identityServiceListTeamCreationPlans", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ListTeamCreationPlansResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ListTeamCreationPlansResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ListTeamCreationPlansResponse>() {});
+        
+
+        return new ApiResponse<ListTeamCreationPlansResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder identityServiceListTeamCreationPlansRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/account/team-plans";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
    * @return ListTeamInvitationsResponse
    * @throws ApiException if fails to make API call
    */
@@ -1943,6 +2312,146 @@ public class IdentityServiceApi {
     String localVarPath = "/api/v1/team/invitations";
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param status  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ListTeamOrdersResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListTeamOrdersResponse identityServiceListTeamOrders(@jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return identityServiceListTeamOrders(status, pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param status  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ListTeamOrdersResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListTeamOrdersResponse identityServiceListTeamOrders(@jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListTeamOrdersResponse> localVarResponse = identityServiceListTeamOrdersWithHttpInfo(status, pageSize, pageToken, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param status  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ApiResponse&lt;ListTeamOrdersResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListTeamOrdersResponse> identityServiceListTeamOrdersWithHttpInfo(@jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return identityServiceListTeamOrdersWithHttpInfo(status, pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param status  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ListTeamOrdersResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListTeamOrdersResponse> identityServiceListTeamOrdersWithHttpInfo(@jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = identityServiceListTeamOrdersRequestBuilder(status, pageSize, pageToken, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("identityServiceListTeamOrders", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ListTeamOrdersResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ListTeamOrdersResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ListTeamOrdersResponse>() {});
+        
+
+        return new ApiResponse<ListTeamOrdersResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder identityServiceListTeamOrdersRequestBuilder(@jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/account/team-orders";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "status";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("status", status));
+    localVarQueryParameterBaseName = "page_size";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_size", pageSize));
+    localVarQueryParameterBaseName = "page_token";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_token", pageToken));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
 
     localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
 

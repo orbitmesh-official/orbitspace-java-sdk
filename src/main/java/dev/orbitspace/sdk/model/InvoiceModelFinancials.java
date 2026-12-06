@@ -41,7 +41,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
   InvoiceModelFinancials.JSON_PROPERTY_LEDGER_MANIFEST_DIGEST,
   InvoiceModelFinancials.JSON_PROPERTY_TOTALS,
   InvoiceModelFinancials.JSON_PROPERTY_LEGACY_USAGE_ENTRY_COUNT,
-  InvoiceModelFinancials.JSON_PROPERTY_COMPLETE
+  InvoiceModelFinancials.JSON_PROPERTY_COMPLETE,
+  InvoiceModelFinancials.JSON_PROPERTY_EXTERNAL_USAGE_ENTRY_COUNT
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class InvoiceModelFinancials {
@@ -68,6 +69,10 @@ public class InvoiceModelFinancials {
   public static final String JSON_PROPERTY_COMPLETE = "complete";
   @jakarta.annotation.Nullable
   private Boolean complete;
+
+  public static final String JSON_PROPERTY_EXTERNAL_USAGE_ENTRY_COUNT = "external_usage_entry_count";
+  @jakarta.annotation.Nullable
+  private String externalUsageEntryCount;
 
   public InvoiceModelFinancials() { 
   }
@@ -224,6 +229,30 @@ public class InvoiceModelFinancials {
   }
 
 
+  public InvoiceModelFinancials externalUsageEntryCount(@jakarta.annotation.Nullable String externalUsageEntryCount) {
+    this.externalUsageEntryCount = externalUsageEntryCount;
+    return this;
+  }
+
+  /**
+   * Get externalUsageEntryCount
+   * @return externalUsageEntryCount
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_EXTERNAL_USAGE_ENTRY_COUNT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getExternalUsageEntryCount() {
+    return externalUsageEntryCount;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_EXTERNAL_USAGE_ENTRY_COUNT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setExternalUsageEntryCount(@jakarta.annotation.Nullable String externalUsageEntryCount) {
+    this.externalUsageEntryCount = externalUsageEntryCount;
+  }
+
+
   /**
    * Return true if this InvoiceModelFinancials object is equal to o.
    */
@@ -241,12 +270,13 @@ public class InvoiceModelFinancials {
         Objects.equals(this.ledgerManifestDigest, invoiceModelFinancials.ledgerManifestDigest) &&
         Objects.equals(this.totals, invoiceModelFinancials.totals) &&
         Objects.equals(this.legacyUsageEntryCount, invoiceModelFinancials.legacyUsageEntryCount) &&
-        Objects.equals(this.complete, invoiceModelFinancials.complete);
+        Objects.equals(this.complete, invoiceModelFinancials.complete) &&
+        Objects.equals(this.externalUsageEntryCount, invoiceModelFinancials.externalUsageEntryCount);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(schemaVersion, ledgerEntryCount, ledgerManifestDigest, totals, legacyUsageEntryCount, complete);
+    return Objects.hash(schemaVersion, ledgerEntryCount, ledgerManifestDigest, totals, legacyUsageEntryCount, complete, externalUsageEntryCount);
   }
 
   @Override
@@ -259,6 +289,7 @@ public class InvoiceModelFinancials {
     sb.append("    totals: ").append(toIndentedString(totals)).append("\n");
     sb.append("    legacyUsageEntryCount: ").append(toIndentedString(legacyUsageEntryCount)).append("\n");
     sb.append("    complete: ").append(toIndentedString(complete)).append("\n");
+    sb.append("    externalUsageEntryCount: ").append(toIndentedString(externalUsageEntryCount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -336,6 +367,11 @@ public class InvoiceModelFinancials {
     // add `complete` to the URL query string
     if (getComplete() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scomplete%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getComplete()))));
+    }
+
+    // add `external_usage_entry_count` to the URL query string
+    if (getExternalUsageEntryCount() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sexternal_usage_entry_count%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExternalUsageEntryCount()))));
     }
 
     return joiner.toString();

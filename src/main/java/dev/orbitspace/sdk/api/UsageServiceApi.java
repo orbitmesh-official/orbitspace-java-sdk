@@ -18,6 +18,7 @@ import dev.orbitspace.sdk.generated.ApiResponse;
 import dev.orbitspace.sdk.generated.Configuration;
 import dev.orbitspace.sdk.generated.Pair;
 
+import dev.orbitspace.sdk.model.AcceptRuntimeBillingPolicyRequest;
 import dev.orbitspace.sdk.model.CommercialStatus;
 import dev.orbitspace.sdk.model.CreateInvoiceExportRequest;
 import dev.orbitspace.sdk.model.DeliverInvoiceExportRequest;
@@ -27,8 +28,12 @@ import dev.orbitspace.sdk.model.ListCommercialExecutionsResponse;
 import dev.orbitspace.sdk.model.ListInvoiceExportEntriesResponse;
 import dev.orbitspace.sdk.model.ListInvoiceExportsResponse;
 import dev.orbitspace.sdk.model.ListModelFinancialEntriesResponse;
+import dev.orbitspace.sdk.model.ListRuntimeBillingPoliciesResponse;
+import dev.orbitspace.sdk.model.ListRuntimeFinancialEntriesResponse;
 import dev.orbitspace.sdk.model.ListTaskModelFinancialsRequest;
 import dev.orbitspace.sdk.model.ListTaskModelFinancialsResponse;
+import dev.orbitspace.sdk.model.ListTaskRuntimeFinancialsRequest;
+import dev.orbitspace.sdk.model.ListTaskRuntimeFinancialsResponse;
 import dev.orbitspace.sdk.model.ListUsageLedgerEntriesResponse;
 import dev.orbitspace.sdk.model.ListUsageQuotaAlertsResponse;
 import dev.orbitspace.sdk.model.ModelAllocationSpending;
@@ -38,6 +43,8 @@ import dev.orbitspace.sdk.model.ProblemDetails;
 import dev.orbitspace.sdk.model.ReportExternalArtifactDeliveriesRequest;
 import dev.orbitspace.sdk.model.ReportExternalArtifactDeliveriesResponse;
 import dev.orbitspace.sdk.model.RetryInvoiceExportDeliveryRequest;
+import dev.orbitspace.sdk.model.RuntimeBillingPolicy;
+import dev.orbitspace.sdk.model.RuntimeFinancials;
 import dev.orbitspace.sdk.model.UpdateUsageQuotaRequest;
 import dev.orbitspace.sdk.model.UsageQuota;
 import dev.orbitspace.sdk.model.UsageQuotaStatus;
@@ -183,6 +190,138 @@ public class UsageServiceApi {
       file.deleteOnExit(); // best effort cleanup
     }
     return file;
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param acceptRuntimeBillingPolicyRequest  (required)
+   * @return RuntimeBillingPolicy
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeBillingPolicy usageServiceAcceptRuntimeBillingPolicy(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull AcceptRuntimeBillingPolicyRequest acceptRuntimeBillingPolicyRequest) throws ApiException {
+    return usageServiceAcceptRuntimeBillingPolicy(id, acceptRuntimeBillingPolicyRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param acceptRuntimeBillingPolicyRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return RuntimeBillingPolicy
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeBillingPolicy usageServiceAcceptRuntimeBillingPolicy(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull AcceptRuntimeBillingPolicyRequest acceptRuntimeBillingPolicyRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<RuntimeBillingPolicy> localVarResponse = usageServiceAcceptRuntimeBillingPolicyWithHttpInfo(id, acceptRuntimeBillingPolicyRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param acceptRuntimeBillingPolicyRequest  (required)
+   * @return ApiResponse&lt;RuntimeBillingPolicy&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeBillingPolicy> usageServiceAcceptRuntimeBillingPolicyWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull AcceptRuntimeBillingPolicyRequest acceptRuntimeBillingPolicyRequest) throws ApiException {
+    return usageServiceAcceptRuntimeBillingPolicyWithHttpInfo(id, acceptRuntimeBillingPolicyRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param acceptRuntimeBillingPolicyRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RuntimeBillingPolicy&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeBillingPolicy> usageServiceAcceptRuntimeBillingPolicyWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull AcceptRuntimeBillingPolicyRequest acceptRuntimeBillingPolicyRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceAcceptRuntimeBillingPolicyRequestBuilder(id, acceptRuntimeBillingPolicyRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceAcceptRuntimeBillingPolicy", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RuntimeBillingPolicy>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RuntimeBillingPolicy responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RuntimeBillingPolicy>() {});
+        
+
+        return new ApiResponse<RuntimeBillingPolicy>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceAcceptRuntimeBillingPolicyRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull AcceptRuntimeBillingPolicyRequest acceptRuntimeBillingPolicyRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling usageServiceAcceptRuntimeBillingPolicy");
+    }
+    // verify the required parameter 'acceptRuntimeBillingPolicyRequest' is set
+    if (acceptRuntimeBillingPolicyRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'acceptRuntimeBillingPolicyRequest' when calling usageServiceAcceptRuntimeBillingPolicy");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/runtime-billing/policies/{id}:acceptance"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(acceptRuntimeBillingPolicyRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
   }
 
   /**
@@ -670,6 +809,124 @@ public class UsageServiceApi {
   /**
    * 
    * 
+   * @param id  (required)
+   * @return RuntimeFinancials
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeFinancials usageServiceGetGoalRuntimeFinancials(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return usageServiceGetGoalRuntimeFinancials(id, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param headers Optional headers to include in the request
+   * @return RuntimeFinancials
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeFinancials usageServiceGetGoalRuntimeFinancials(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    ApiResponse<RuntimeFinancials> localVarResponse = usageServiceGetGoalRuntimeFinancialsWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @return ApiResponse&lt;RuntimeFinancials&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeFinancials> usageServiceGetGoalRuntimeFinancialsWithHttpInfo(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return usageServiceGetGoalRuntimeFinancialsWithHttpInfo(id, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RuntimeFinancials&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeFinancials> usageServiceGetGoalRuntimeFinancialsWithHttpInfo(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceGetGoalRuntimeFinancialsRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceGetGoalRuntimeFinancials", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RuntimeFinancials>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RuntimeFinancials responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RuntimeFinancials>() {});
+        
+
+        return new ApiResponse<RuntimeFinancials>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceGetGoalRuntimeFinancialsRequestBuilder(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling usageServiceGetGoalRuntimeFinancials");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/goals/{id}/runtime-financials"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
    * @param invoiceExportId  (required)
    * @return InvoiceExport
    * @throws ApiException if fails to make API call
@@ -1046,6 +1303,276 @@ public class UsageServiceApi {
     } else {
       localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
     }
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @return RuntimeFinancials
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeFinancials usageServiceGetRuntimeFinancialSummary(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency) throws ApiException {
+    return usageServiceGetRuntimeFinancialSummary(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @param headers Optional headers to include in the request
+   * @return RuntimeFinancials
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeFinancials usageServiceGetRuntimeFinancialSummary(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, Map<String, String> headers) throws ApiException {
+    ApiResponse<RuntimeFinancials> localVarResponse = usageServiceGetRuntimeFinancialSummaryWithHttpInfo(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @return ApiResponse&lt;RuntimeFinancials&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeFinancials> usageServiceGetRuntimeFinancialSummaryWithHttpInfo(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency) throws ApiException {
+    return usageServiceGetRuntimeFinancialSummaryWithHttpInfo(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RuntimeFinancials&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeFinancials> usageServiceGetRuntimeFinancialSummaryWithHttpInfo(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceGetRuntimeFinancialSummaryRequestBuilder(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceGetRuntimeFinancialSummary", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RuntimeFinancials>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RuntimeFinancials responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RuntimeFinancials>() {});
+        
+
+        return new ApiResponse<RuntimeFinancials>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceGetRuntimeFinancialSummaryRequestBuilder(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/runtime-financials/summary";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "filter.start_time";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.start_time", filterStartTime));
+    localVarQueryParameterBaseName = "filter.end_time";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.end_time", filterEndTime));
+    localVarQueryParameterBaseName = "filter.run_id";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.run_id", filterRunId));
+    localVarQueryParameterBaseName = "filter.task_id";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.task_id", filterTaskId));
+    localVarQueryParameterBaseName = "filter.currency";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.currency", filterCurrency));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @return RuntimeFinancials
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeFinancials usageServiceGetTaskRuntimeFinancials(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return usageServiceGetTaskRuntimeFinancials(id, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param headers Optional headers to include in the request
+   * @return RuntimeFinancials
+   * @throws ApiException if fails to make API call
+   */
+  public RuntimeFinancials usageServiceGetTaskRuntimeFinancials(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    ApiResponse<RuntimeFinancials> localVarResponse = usageServiceGetTaskRuntimeFinancialsWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @return ApiResponse&lt;RuntimeFinancials&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeFinancials> usageServiceGetTaskRuntimeFinancialsWithHttpInfo(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return usageServiceGetTaskRuntimeFinancialsWithHttpInfo(id, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;RuntimeFinancials&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<RuntimeFinancials> usageServiceGetTaskRuntimeFinancialsWithHttpInfo(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceGetTaskRuntimeFinancialsRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceGetTaskRuntimeFinancials", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<RuntimeFinancials>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        RuntimeFinancials responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<RuntimeFinancials>() {});
+        
+
+        return new ApiResponse<RuntimeFinancials>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceGetTaskRuntimeFinancialsRequestBuilder(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling usageServiceGetTaskRuntimeFinancials");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/tasks/{id}/runtime-financials"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
 
     localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
 
@@ -2194,6 +2721,304 @@ public class UsageServiceApi {
   /**
    * 
    * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ListRuntimeBillingPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListRuntimeBillingPoliciesResponse usageServiceListRuntimeBillingPolicies(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return usageServiceListRuntimeBillingPolicies(pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ListRuntimeBillingPoliciesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListRuntimeBillingPoliciesResponse usageServiceListRuntimeBillingPolicies(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListRuntimeBillingPoliciesResponse> localVarResponse = usageServiceListRuntimeBillingPoliciesWithHttpInfo(pageSize, pageToken, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ApiResponse&lt;ListRuntimeBillingPoliciesResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListRuntimeBillingPoliciesResponse> usageServiceListRuntimeBillingPoliciesWithHttpInfo(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return usageServiceListRuntimeBillingPoliciesWithHttpInfo(pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ListRuntimeBillingPoliciesResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListRuntimeBillingPoliciesResponse> usageServiceListRuntimeBillingPoliciesWithHttpInfo(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceListRuntimeBillingPoliciesRequestBuilder(pageSize, pageToken, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceListRuntimeBillingPolicies", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ListRuntimeBillingPoliciesResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ListRuntimeBillingPoliciesResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ListRuntimeBillingPoliciesResponse>() {});
+        
+
+        return new ApiResponse<ListRuntimeBillingPoliciesResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceListRuntimeBillingPoliciesRequestBuilder(@jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/runtime-billing/policies";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "page_size";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_size", pageSize));
+    localVarQueryParameterBaseName = "page_token";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_token", pageToken));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ListRuntimeFinancialEntriesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListRuntimeFinancialEntriesResponse usageServiceListRuntimeFinancialEntries(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return usageServiceListRuntimeFinancialEntries(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ListRuntimeFinancialEntriesResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListRuntimeFinancialEntriesResponse usageServiceListRuntimeFinancialEntries(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListRuntimeFinancialEntriesResponse> localVarResponse = usageServiceListRuntimeFinancialEntriesWithHttpInfo(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, pageSize, pageToken, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ApiResponse&lt;ListRuntimeFinancialEntriesResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListRuntimeFinancialEntriesResponse> usageServiceListRuntimeFinancialEntriesWithHttpInfo(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return usageServiceListRuntimeFinancialEntriesWithHttpInfo(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param filterStartTime  (optional)
+   * @param filterEndTime  (optional)
+   * @param filterRunId  (optional)
+   * @param filterTaskId  (optional)
+   * @param filterCurrency  (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ListRuntimeFinancialEntriesResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListRuntimeFinancialEntriesResponse> usageServiceListRuntimeFinancialEntriesWithHttpInfo(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceListRuntimeFinancialEntriesRequestBuilder(filterStartTime, filterEndTime, filterRunId, filterTaskId, filterCurrency, pageSize, pageToken, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceListRuntimeFinancialEntries", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ListRuntimeFinancialEntriesResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ListRuntimeFinancialEntriesResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ListRuntimeFinancialEntriesResponse>() {});
+        
+
+        return new ApiResponse<ListRuntimeFinancialEntriesResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceListRuntimeFinancialEntriesRequestBuilder(@jakarta.annotation.Nullable OffsetDateTime filterStartTime, @jakarta.annotation.Nullable OffsetDateTime filterEndTime, @jakarta.annotation.Nullable String filterRunId, @jakarta.annotation.Nullable String filterTaskId, @jakarta.annotation.Nullable String filterCurrency, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/runtime-financials/entries";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "filter.start_time";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.start_time", filterStartTime));
+    localVarQueryParameterBaseName = "filter.end_time";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.end_time", filterEndTime));
+    localVarQueryParameterBaseName = "filter.run_id";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.run_id", filterRunId));
+    localVarQueryParameterBaseName = "filter.task_id";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.task_id", filterTaskId));
+    localVarQueryParameterBaseName = "filter.currency";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("filter.currency", filterCurrency));
+    localVarQueryParameterBaseName = "page_size";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_size", pageSize));
+    localVarQueryParameterBaseName = "page_token";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_token", pageToken));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
    * @param listTaskModelFinancialsRequest  (required)
    * @return ListTaskModelFinancialsResponse
    * @throws ApiException if fails to make API call
@@ -2299,6 +3124,129 @@ public class UsageServiceApi {
 
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(listTaskModelFinancialsRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param listTaskRuntimeFinancialsRequest  (required)
+   * @return ListTaskRuntimeFinancialsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListTaskRuntimeFinancialsResponse usageServiceListTaskRuntimeFinancials(@jakarta.annotation.Nonnull ListTaskRuntimeFinancialsRequest listTaskRuntimeFinancialsRequest) throws ApiException {
+    return usageServiceListTaskRuntimeFinancials(listTaskRuntimeFinancialsRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param listTaskRuntimeFinancialsRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ListTaskRuntimeFinancialsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListTaskRuntimeFinancialsResponse usageServiceListTaskRuntimeFinancials(@jakarta.annotation.Nonnull ListTaskRuntimeFinancialsRequest listTaskRuntimeFinancialsRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListTaskRuntimeFinancialsResponse> localVarResponse = usageServiceListTaskRuntimeFinancialsWithHttpInfo(listTaskRuntimeFinancialsRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param listTaskRuntimeFinancialsRequest  (required)
+   * @return ApiResponse&lt;ListTaskRuntimeFinancialsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListTaskRuntimeFinancialsResponse> usageServiceListTaskRuntimeFinancialsWithHttpInfo(@jakarta.annotation.Nonnull ListTaskRuntimeFinancialsRequest listTaskRuntimeFinancialsRequest) throws ApiException {
+    return usageServiceListTaskRuntimeFinancialsWithHttpInfo(listTaskRuntimeFinancialsRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param listTaskRuntimeFinancialsRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ListTaskRuntimeFinancialsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListTaskRuntimeFinancialsResponse> usageServiceListTaskRuntimeFinancialsWithHttpInfo(@jakarta.annotation.Nonnull ListTaskRuntimeFinancialsRequest listTaskRuntimeFinancialsRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = usageServiceListTaskRuntimeFinancialsRequestBuilder(listTaskRuntimeFinancialsRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("usageServiceListTaskRuntimeFinancials", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ListTaskRuntimeFinancialsResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ListTaskRuntimeFinancialsResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ListTaskRuntimeFinancialsResponse>() {});
+        
+
+        return new ApiResponse<ListTaskRuntimeFinancialsResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder usageServiceListTaskRuntimeFinancialsRequestBuilder(@jakarta.annotation.Nonnull ListTaskRuntimeFinancialsRequest listTaskRuntimeFinancialsRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'listTaskRuntimeFinancialsRequest' is set
+    if (listTaskRuntimeFinancialsRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'listTaskRuntimeFinancialsRequest' when calling usageServiceListTaskRuntimeFinancials");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/usage/task-runtime-financials:query";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(listTaskRuntimeFinancialsRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);

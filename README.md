@@ -1,7 +1,7 @@
 # OrbitSpace Java SDK
 
 Java 17+ REST/SSE client for product backends. Maven coordinates:
-`dev.orbitspace:orbitspace-sdk:0.3.0`.
+`dev.orbitspace:orbitspace-sdk:0.4.0`.
 
 Install stable packages from Maven Central, which supplies the binary, source
 and Javadoc JARs. Check the registry for the version you need, or build from the
@@ -37,7 +37,7 @@ Maven:
 <dependency>
   <groupId>dev.orbitspace</groupId>
   <artifactId>orbitspace-sdk</artifactId>
-  <version>0.3.0</version>
+  <version>0.4.0</version>
 </dependency>
 ```
 
@@ -45,7 +45,7 @@ Gradle:
 
 ```kotlin
 repositories { mavenCentral() }
-dependencies { implementation("dev.orbitspace:orbitspace-sdk:0.3.0") }
+dependencies { implementation("dev.orbitspace:orbitspace-sdk:0.4.0") }
 ```
 
 [Registry versions](https://central.sonatype.com/artifact/dev.orbitspace/orbitspace-sdk/versions)

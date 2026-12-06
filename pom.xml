@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>dev.orbitspace</groupId><artifactId>orbitspace-sdk</artifactId><version>0.3.0</version>
+  <groupId>dev.orbitspace</groupId><artifactId>orbitspace-sdk</artifactId><version>0.4.0</version>
   <name>OrbitSpace Java SDK</name><description>Typed Java REST and SSE application client for OrbitSpace.</description>
   <url>https://developer.orbitspace.dev/en/sdk/</url>
   <licenses><license><name>Apache License 2.0</name><url>https://www.apache.org/licenses/LICENSE-2.0.txt</url><distribution>repo</distribution></license></licenses>
   <developers><developer><id>orbitspace</id><name>OrbitSpace maintainers</name><url>https://orbitspace.dev</url></developer></developers>
-  <scm><connection>scm:git:https://github.com/orbitmesh-official/orbitspace-java-sdk.git</connection><developerConnection>scm:git:ssh://git@github.com/orbitmesh-official/orbitspace-java-sdk.git</developerConnection><url>https://github.com/orbitmesh-official/orbitspace-java-sdk</url><tag>v0.3.0</tag></scm>
+  <scm><connection>scm:git:https://github.com/orbitmesh-official/orbitspace-java-sdk.git</connection><developerConnection>scm:git:ssh://git@github.com/orbitmesh-official/orbitspace-java-sdk.git</developerConnection><url>https://github.com/orbitmesh-official/orbitspace-java-sdk</url><tag>v0.4.0</tag></scm>
   <properties><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><central.skipUpload>false</central.skipUpload><project.build.outputTimestamp>2026-11-29T00:00:00Z</project.build.outputTimestamp></properties>
   <dependencyManagement><dependencies><dependency><groupId>com.fasterxml.jackson</groupId><artifactId>jackson-bom</artifactId><version>2.22.2</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
   <dependencies>
