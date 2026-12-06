@@ -31,6 +31,7 @@ import dev.orbitspace.sdk.model.ModelCompatibilityReport;
 import dev.orbitspace.sdk.model.ProbeModelCompatibilityRequest;
 import dev.orbitspace.sdk.model.ProblemDetails;
 import dev.orbitspace.sdk.model.RestoreAgentRequest;
+import dev.orbitspace.sdk.model.UpdateAgentRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1576,6 +1577,138 @@ public class AgentServiceApi {
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(restoreAgentRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateAgentRequest  (required)
+   * @return Agent
+   * @throws ApiException if fails to make API call
+   */
+  public Agent agentServiceUpdateAgent(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateAgentRequest updateAgentRequest) throws ApiException {
+    return agentServiceUpdateAgent(id, updateAgentRequest, null);
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateAgentRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Agent
+   * @throws ApiException if fails to make API call
+   */
+  public Agent agentServiceUpdateAgent(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateAgentRequest updateAgentRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Agent> localVarResponse = agentServiceUpdateAgentWithHttpInfo(id, updateAgentRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateAgentRequest  (required)
+   * @return ApiResponse&lt;Agent&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Agent> agentServiceUpdateAgentWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateAgentRequest updateAgentRequest) throws ApiException {
+    return agentServiceUpdateAgentWithHttpInfo(id, updateAgentRequest, null);
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateAgentRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Agent&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Agent> agentServiceUpdateAgentWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateAgentRequest updateAgentRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = agentServiceUpdateAgentRequestBuilder(id, updateAgentRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("agentServiceUpdateAgent", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Agent>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Agent responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Agent>() {});
+        
+
+        return new ApiResponse<Agent>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder agentServiceUpdateAgentRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateAgentRequest updateAgentRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling agentServiceUpdateAgent");
+    }
+    // verify the required parameter 'updateAgentRequest' is set
+    if (updateAgentRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'updateAgentRequest' when calling agentServiceUpdateAgent");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/agents/{id}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(updateAgentRequest);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
     }

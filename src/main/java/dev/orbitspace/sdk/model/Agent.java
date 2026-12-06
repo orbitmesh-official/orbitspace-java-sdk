@@ -40,7 +40,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
   Agent.JSON_PROPERTY_CREATED_AT,
   Agent.JSON_PROPERTY_UPDATED_AT,
   Agent.JSON_PROPERTY_ARCHIVED_AT,
-  Agent.JSON_PROPERTY_POLICY_SCOPE_ID
+  Agent.JSON_PROPERTY_POLICY_SCOPE_ID,
+  Agent.JSON_PROPERTY_DISPLAY_NAME
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class Agent {
@@ -71,6 +72,10 @@ public class Agent {
   public static final String JSON_PROPERTY_POLICY_SCOPE_ID = "policy_scope_id";
   @jakarta.annotation.Nullable
   private String policyScopeId;
+
+  public static final String JSON_PROPERTY_DISPLAY_NAME = "display_name";
+  @jakarta.annotation.Nullable
+  private String displayName;
 
   public Agent() { 
   }
@@ -243,6 +248,30 @@ public class Agent {
   }
 
 
+  public Agent displayName(@jakarta.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * Editable display name; the resource ID and original name remain stable.
+   * @return displayName
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDisplayName() {
+    return displayName;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDisplayName(@jakarta.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+  }
+
+
   /**
    * Return true if this Agent object is equal to o.
    */
@@ -261,12 +290,13 @@ public class Agent {
         Objects.equals(this.createdAt, agent.createdAt) &&
         Objects.equals(this.updatedAt, agent.updatedAt) &&
         Objects.equals(this.archivedAt, agent.archivedAt) &&
-        Objects.equals(this.policyScopeId, agent.policyScopeId);
+        Objects.equals(this.policyScopeId, agent.policyScopeId) &&
+        Objects.equals(this.displayName, agent.displayName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, tenantId, name, createdAt, updatedAt, archivedAt, policyScopeId);
+    return Objects.hash(id, tenantId, name, createdAt, updatedAt, archivedAt, policyScopeId, displayName);
   }
 
   @Override
@@ -280,6 +310,7 @@ public class Agent {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    archivedAt: ").append(toIndentedString(archivedAt)).append("\n");
     sb.append("    policyScopeId: ").append(toIndentedString(policyScopeId)).append("\n");
+    sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -357,6 +388,11 @@ public class Agent {
     // add `policy_scope_id` to the URL query string
     if (getPolicyScopeId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%spolicy_scope_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPolicyScopeId()))));
+    }
+
+    // add `display_name` to the URL query string
+    if (getDisplayName() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdisplay_name%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDisplayName()))));
     }
 
     return joiner.toString();

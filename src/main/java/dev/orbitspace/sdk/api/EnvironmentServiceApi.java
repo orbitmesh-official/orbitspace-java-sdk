@@ -27,6 +27,7 @@ import dev.orbitspace.sdk.model.ListEnvironmentVersionsResponse;
 import dev.orbitspace.sdk.model.ListEnvironmentsResponse;
 import dev.orbitspace.sdk.model.ProblemDetails;
 import dev.orbitspace.sdk.model.RestoreEnvironmentRequest;
+import dev.orbitspace.sdk.model.UpdateEnvironmentRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1194,6 +1195,138 @@ public class EnvironmentServiceApi {
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(restoreEnvironmentRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateEnvironmentRequest  (required)
+   * @return AgentEnvironment
+   * @throws ApiException if fails to make API call
+   */
+  public AgentEnvironment environmentServiceUpdateEnvironment(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateEnvironmentRequest updateEnvironmentRequest) throws ApiException {
+    return environmentServiceUpdateEnvironment(id, updateEnvironmentRequest, null);
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateEnvironmentRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return AgentEnvironment
+   * @throws ApiException if fails to make API call
+   */
+  public AgentEnvironment environmentServiceUpdateEnvironment(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateEnvironmentRequest updateEnvironmentRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<AgentEnvironment> localVarResponse = environmentServiceUpdateEnvironmentWithHttpInfo(id, updateEnvironmentRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateEnvironmentRequest  (required)
+   * @return ApiResponse&lt;AgentEnvironment&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AgentEnvironment> environmentServiceUpdateEnvironmentWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateEnvironmentRequest updateEnvironmentRequest) throws ApiException {
+    return environmentServiceUpdateEnvironmentWithHttpInfo(id, updateEnvironmentRequest, null);
+  }
+
+  /**
+   * 
+   * Updates only the display name, with optimistic concurrency.
+   * @param id  (required)
+   * @param updateEnvironmentRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AgentEnvironment&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AgentEnvironment> environmentServiceUpdateEnvironmentWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateEnvironmentRequest updateEnvironmentRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = environmentServiceUpdateEnvironmentRequestBuilder(id, updateEnvironmentRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("environmentServiceUpdateEnvironment", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<AgentEnvironment>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        AgentEnvironment responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AgentEnvironment>() {});
+        
+
+        return new ApiResponse<AgentEnvironment>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder environmentServiceUpdateEnvironmentRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateEnvironmentRequest updateEnvironmentRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling environmentServiceUpdateEnvironment");
+    }
+    // verify the required parameter 'updateEnvironmentRequest' is set
+    if (updateEnvironmentRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'updateEnvironmentRequest' when calling environmentServiceUpdateEnvironment");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/environments/{id}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(updateEnvironmentRequest);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
     }

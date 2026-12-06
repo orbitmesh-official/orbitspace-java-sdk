@@ -34,7 +34,8 @@ import dev.orbitspace.sdk.generated.ApiClient;
  */
 @JsonPropertyOrder({
   CreateAgentRequest.JSON_PROPERTY_NAME,
-  CreateAgentRequest.JSON_PROPERTY_POLICY_SCOPE_ID
+  CreateAgentRequest.JSON_PROPERTY_POLICY_SCOPE_ID,
+  CreateAgentRequest.JSON_PROPERTY_DISPLAY_NAME
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class CreateAgentRequest {
@@ -45,6 +46,10 @@ public class CreateAgentRequest {
   public static final String JSON_PROPERTY_POLICY_SCOPE_ID = "policy_scope_id";
   @jakarta.annotation.Nullable
   private String policyScopeId;
+
+  public static final String JSON_PROPERTY_DISPLAY_NAME = "display_name";
+  @jakarta.annotation.Nullable
+  private String displayName;
 
   public CreateAgentRequest() { 
   }
@@ -97,6 +102,30 @@ public class CreateAgentRequest {
   }
 
 
+  public CreateAgentRequest displayName(@jakarta.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * Get displayName
+   * @return displayName
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getDisplayName() {
+    return displayName;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setDisplayName(@jakarta.annotation.Nullable String displayName) {
+    this.displayName = displayName;
+  }
+
+
   /**
    * Return true if this CreateAgentRequest object is equal to o.
    */
@@ -110,12 +139,13 @@ public class CreateAgentRequest {
     }
     CreateAgentRequest createAgentRequest = (CreateAgentRequest) o;
     return Objects.equals(this.name, createAgentRequest.name) &&
-        Objects.equals(this.policyScopeId, createAgentRequest.policyScopeId);
+        Objects.equals(this.policyScopeId, createAgentRequest.policyScopeId) &&
+        Objects.equals(this.displayName, createAgentRequest.displayName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, policyScopeId);
+    return Objects.hash(name, policyScopeId, displayName);
   }
 
   @Override
@@ -124,6 +154,7 @@ public class CreateAgentRequest {
     sb.append("class CreateAgentRequest {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    policyScopeId: ").append(toIndentedString(policyScopeId)).append("\n");
+    sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -176,6 +207,11 @@ public class CreateAgentRequest {
     // add `policy_scope_id` to the URL query string
     if (getPolicyScopeId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%spolicy_scope_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPolicyScopeId()))));
+    }
+
+    // add `display_name` to the URL query string
+    if (getDisplayName() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sdisplay_name%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getDisplayName()))));
     }
 
     return joiner.toString();
