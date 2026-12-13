@@ -86,7 +86,10 @@ import dev.orbitspace.sdk.generated.ApiClient;
   Task.JSON_PROPERTY_WORK_CONTRACT_OUTCOME,
   Task.JSON_PROPERTY_PLATFORM_OPERATION,
   Task.JSON_PROPERTY_COST_BUDGET_MICROUNITS,
-  Task.JSON_PROPERTY_COST_BUDGET_CURRENCY
+  Task.JSON_PROPERTY_COST_BUDGET_CURRENCY,
+  Task.JSON_PROPERTY_CONVERSATION_MODE,
+  Task.JSON_PROPERTY_SOURCE_CONVERSATION_ID,
+  Task.JSON_PROPERTY_BUILD_PROJECT_ID
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class Task {
@@ -253,6 +256,18 @@ public class Task {
   public static final String JSON_PROPERTY_COST_BUDGET_CURRENCY = "cost_budget_currency";
   @jakarta.annotation.Nullable
   private String costBudgetCurrency;
+
+  public static final String JSON_PROPERTY_CONVERSATION_MODE = "conversation_mode";
+  @jakarta.annotation.Nullable
+  private String conversationMode;
+
+  public static final String JSON_PROPERTY_SOURCE_CONVERSATION_ID = "source_conversation_id";
+  @jakarta.annotation.Nullable
+  private String sourceConversationId;
+
+  public static final String JSON_PROPERTY_BUILD_PROJECT_ID = "build_project_id";
+  @jakarta.annotation.Nullable
+  private String buildProjectId;
 
   public Task() { 
   }
@@ -1281,6 +1296,78 @@ public class Task {
   }
 
 
+  public Task conversationMode(@jakarta.annotation.Nullable String conversationMode) {
+    this.conversationMode = conversationMode;
+    return this;
+  }
+
+  /**
+   * Console conversation category: chat, work or build. Empty for legacy records.
+   * @return conversationMode
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CONVERSATION_MODE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getConversationMode() {
+    return conversationMode;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONVERSATION_MODE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setConversationMode(@jakarta.annotation.Nullable String conversationMode) {
+    this.conversationMode = conversationMode;
+  }
+
+
+  public Task sourceConversationId(@jakarta.annotation.Nullable String sourceConversationId) {
+    this.sourceConversationId = sourceConversationId;
+    return this;
+  }
+
+  /**
+   * Optional provenance only. Does not import history, permissions or files.
+   * @return sourceConversationId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SOURCE_CONVERSATION_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSourceConversationId() {
+    return sourceConversationId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SOURCE_CONVERSATION_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSourceConversationId(@jakarta.annotation.Nullable String sourceConversationId) {
+    this.sourceConversationId = sourceConversationId;
+  }
+
+
+  public Task buildProjectId(@jakarta.annotation.Nullable String buildProjectId) {
+    this.buildProjectId = buildProjectId;
+    return this;
+  }
+
+  /**
+   * Root Build conversation shared by the project&#39;s independent threads.
+   * @return buildProjectId
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_BUILD_PROJECT_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getBuildProjectId() {
+    return buildProjectId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_BUILD_PROJECT_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setBuildProjectId(@jakarta.annotation.Nullable String buildProjectId) {
+    this.buildProjectId = buildProjectId;
+  }
+
+
   /**
    * Return true if this Task object is equal to o.
    */
@@ -1333,12 +1420,15 @@ public class Task {
         Objects.equals(this.workContractOutcome, task.workContractOutcome) &&
         Objects.equals(this.platformOperation, task.platformOperation) &&
         Objects.equals(this.costBudgetMicrounits, task.costBudgetMicrounits) &&
-        Objects.equals(this.costBudgetCurrency, task.costBudgetCurrency);
+        Objects.equals(this.costBudgetCurrency, task.costBudgetCurrency) &&
+        Objects.equals(this.conversationMode, task.conversationMode) &&
+        Objects.equals(this.sourceConversationId, task.sourceConversationId) &&
+        Objects.equals(this.buildProjectId, task.buildProjectId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, tenantId, agentVersionId, workspaceId, input, status, priority, stateVersion, createdAt, updatedAt, environmentVersionId, parentTaskId, parentRunId, delegationId, delegationDepth, policyScopeId, modelConfig, participants, conversationId, workspaceAgentBindingId, resultContract, approvalMode, goalId, executionInput, progress, inputArtifactIds, worktreeId, statistics, repositoryCheckouts, repositoryChangeSets, initiator, inputSummary, inferenceOnly, handoffRequired, inputRequestsUsed, skillInvocations, workContract, workContractOutcome, platformOperation, costBudgetMicrounits, costBudgetCurrency);
+    return Objects.hash(id, tenantId, agentVersionId, workspaceId, input, status, priority, stateVersion, createdAt, updatedAt, environmentVersionId, parentTaskId, parentRunId, delegationId, delegationDepth, policyScopeId, modelConfig, participants, conversationId, workspaceAgentBindingId, resultContract, approvalMode, goalId, executionInput, progress, inputArtifactIds, worktreeId, statistics, repositoryCheckouts, repositoryChangeSets, initiator, inputSummary, inferenceOnly, handoffRequired, inputRequestsUsed, skillInvocations, workContract, workContractOutcome, platformOperation, costBudgetMicrounits, costBudgetCurrency, conversationMode, sourceConversationId, buildProjectId);
   }
 
   @Override
@@ -1386,6 +1476,9 @@ public class Task {
     sb.append("    platformOperation: ").append(toIndentedString(platformOperation)).append("\n");
     sb.append("    costBudgetMicrounits: ").append(toIndentedString(costBudgetMicrounits)).append("\n");
     sb.append("    costBudgetCurrency: ").append(toIndentedString(costBudgetCurrency)).append("\n");
+    sb.append("    conversationMode: ").append(toIndentedString(conversationMode)).append("\n");
+    sb.append("    sourceConversationId: ").append(toIndentedString(sourceConversationId)).append("\n");
+    sb.append("    buildProjectId: ").append(toIndentedString(buildProjectId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1657,6 +1750,21 @@ public class Task {
     // add `cost_budget_currency` to the URL query string
     if (getCostBudgetCurrency() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scost_budget_currency%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCostBudgetCurrency()))));
+    }
+
+    // add `conversation_mode` to the URL query string
+    if (getConversationMode() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sconversation_mode%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getConversationMode()))));
+    }
+
+    // add `source_conversation_id` to the URL query string
+    if (getSourceConversationId() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%ssource_conversation_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSourceConversationId()))));
+    }
+
+    // add `build_project_id` to the URL query string
+    if (getBuildProjectId() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sbuild_project_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBuildProjectId()))));
     }
 
     return joiner.toString();
