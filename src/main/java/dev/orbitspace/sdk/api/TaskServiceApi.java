@@ -20,10 +20,13 @@ import dev.orbitspace.sdk.generated.Pair;
 
 import dev.orbitspace.sdk.model.CancelDelegationRequest;
 import dev.orbitspace.sdk.model.CancelTaskRequest;
+import dev.orbitspace.sdk.model.Conversation;
 import dev.orbitspace.sdk.model.ConversationSettings;
+import dev.orbitspace.sdk.model.CreateConversationRequest;
 import dev.orbitspace.sdk.model.CreateTaskRequest;
 import dev.orbitspace.sdk.model.Delegation;
 import dev.orbitspace.sdk.model.DelegationJoin;
+import dev.orbitspace.sdk.model.ListConversationsResponse;
 import dev.orbitspace.sdk.model.ListTaskDelegationsResponse;
 import dev.orbitspace.sdk.model.ListTaskEventsResponse;
 import dev.orbitspace.sdk.model.ListTaskInputRequestsResponse;
@@ -35,7 +38,9 @@ import dev.orbitspace.sdk.model.RequestSkillRepositoryPackageRequest;
 import dev.orbitspace.sdk.model.ResumeTaskRequest;
 import dev.orbitspace.sdk.model.RetryTaskRequest;
 import dev.orbitspace.sdk.model.RunInputRequest;
+import dev.orbitspace.sdk.model.SetConversationPreferenceRequest;
 import dev.orbitspace.sdk.model.Task;
+import dev.orbitspace.sdk.model.UpdateConversationRequest;
 import dev.orbitspace.sdk.model.UpdateConversationSettingsRequest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -446,6 +451,129 @@ public class TaskServiceApi {
 
   /**
    * 
+   * Used when saving a draft before its first message. No execution is started.
+   * @param createConversationRequest  (required)
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceCreateConversation(@jakarta.annotation.Nonnull CreateConversationRequest createConversationRequest) throws ApiException {
+    return taskServiceCreateConversation(createConversationRequest, null);
+  }
+
+  /**
+   * 
+   * Used when saving a draft before its first message. No execution is started.
+   * @param createConversationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceCreateConversation(@jakarta.annotation.Nonnull CreateConversationRequest createConversationRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Conversation> localVarResponse = taskServiceCreateConversationWithHttpInfo(createConversationRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * Used when saving a draft before its first message. No execution is started.
+   * @param createConversationRequest  (required)
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceCreateConversationWithHttpInfo(@jakarta.annotation.Nonnull CreateConversationRequest createConversationRequest) throws ApiException {
+    return taskServiceCreateConversationWithHttpInfo(createConversationRequest, null);
+  }
+
+  /**
+   * 
+   * Used when saving a draft before its first message. No execution is started.
+   * @param createConversationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceCreateConversationWithHttpInfo(@jakarta.annotation.Nonnull CreateConversationRequest createConversationRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = taskServiceCreateConversationRequestBuilder(createConversationRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("taskServiceCreateConversation", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Conversation>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Conversation responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Conversation>() {});
+        
+
+        return new ApiResponse<Conversation>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder taskServiceCreateConversationRequestBuilder(@jakarta.annotation.Nonnull CreateConversationRequest createConversationRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'createConversationRequest' is set
+    if (createConversationRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'createConversationRequest' when calling taskServiceCreateConversation");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/conversations";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(createConversationRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
    * 
    * @param createTaskRequest  (required)
    * @return Task
@@ -556,6 +684,124 @@ public class TaskServiceApi {
     } catch (IOException e) {
       throw new ApiException(e);
     }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceGetConversation(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return taskServiceGetConversation(id, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param headers Optional headers to include in the request
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceGetConversation(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    ApiResponse<Conversation> localVarResponse = taskServiceGetConversationWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceGetConversationWithHttpInfo(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return taskServiceGetConversationWithHttpInfo(id, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceGetConversationWithHttpInfo(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = taskServiceGetConversationRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("taskServiceGetConversation", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Conversation>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Conversation responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Conversation>() {});
+        
+
+        return new ApiResponse<Conversation>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder taskServiceGetConversationRequestBuilder(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling taskServiceGetConversation");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/conversations/{id}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
@@ -1142,6 +1388,152 @@ public class TaskServiceApi {
         .replace("{id}", ApiClient.urlEncode(id.toString()));
 
     localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * Durable list metadata. Execution records and billing evidence are retained.
+   * @param mode  (optional)
+   * @param status Defaults to active. all includes archive and trash. (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ListConversationsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListConversationsResponse taskServiceListConversations(@jakarta.annotation.Nullable String mode, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return taskServiceListConversations(mode, status, pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * Durable list metadata. Execution records and billing evidence are retained.
+   * @param mode  (optional)
+   * @param status Defaults to active. all includes archive and trash. (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ListConversationsResponse
+   * @throws ApiException if fails to make API call
+   */
+  public ListConversationsResponse taskServiceListConversations(@jakarta.annotation.Nullable String mode, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListConversationsResponse> localVarResponse = taskServiceListConversationsWithHttpInfo(mode, status, pageSize, pageToken, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * Durable list metadata. Execution records and billing evidence are retained.
+   * @param mode  (optional)
+   * @param status Defaults to active. all includes archive and trash. (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @return ApiResponse&lt;ListConversationsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListConversationsResponse> taskServiceListConversationsWithHttpInfo(@jakarta.annotation.Nullable String mode, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken) throws ApiException {
+    return taskServiceListConversationsWithHttpInfo(mode, status, pageSize, pageToken, null);
+  }
+
+  /**
+   * 
+   * Durable list metadata. Execution records and billing evidence are retained.
+   * @param mode  (optional)
+   * @param status Defaults to active. all includes archive and trash. (optional)
+   * @param pageSize  (optional)
+   * @param pageToken  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;ListConversationsResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<ListConversationsResponse> taskServiceListConversationsWithHttpInfo(@jakarta.annotation.Nullable String mode, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = taskServiceListConversationsRequestBuilder(mode, status, pageSize, pageToken, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("taskServiceListConversations", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<ListConversationsResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        ListConversationsResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<ListConversationsResponse>() {});
+        
+
+        return new ApiResponse<ListConversationsResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder taskServiceListConversationsRequestBuilder(@jakarta.annotation.Nullable String mode, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/conversations";
+
+    List<Pair> localVarQueryParams = new ArrayList<>();
+    StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+    String localVarQueryParameterBaseName;
+    localVarQueryParameterBaseName = "mode";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("mode", mode));
+    localVarQueryParameterBaseName = "status";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("status", status));
+    localVarQueryParameterBaseName = "page_size";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_size", pageSize));
+    localVarQueryParameterBaseName = "page_token";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("page_token", pageToken));
+
+    if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+      StringJoiner queryJoiner = new StringJoiner("&");
+      localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+      if (localVarQueryStringJoiner.length() != 0) {
+        queryJoiner.add(localVarQueryStringJoiner.toString());
+      }
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+    } else {
+      localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+    }
 
     localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
 
@@ -2374,6 +2766,270 @@ public class TaskServiceApi {
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(retryTaskRequest);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param setConversationPreferenceRequest  (required)
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceSetConversationPreference(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SetConversationPreferenceRequest setConversationPreferenceRequest) throws ApiException {
+    return taskServiceSetConversationPreference(id, setConversationPreferenceRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param setConversationPreferenceRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceSetConversationPreference(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SetConversationPreferenceRequest setConversationPreferenceRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Conversation> localVarResponse = taskServiceSetConversationPreferenceWithHttpInfo(id, setConversationPreferenceRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param setConversationPreferenceRequest  (required)
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceSetConversationPreferenceWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SetConversationPreferenceRequest setConversationPreferenceRequest) throws ApiException {
+    return taskServiceSetConversationPreferenceWithHttpInfo(id, setConversationPreferenceRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param setConversationPreferenceRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceSetConversationPreferenceWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SetConversationPreferenceRequest setConversationPreferenceRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = taskServiceSetConversationPreferenceRequestBuilder(id, setConversationPreferenceRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("taskServiceSetConversationPreference", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Conversation>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Conversation responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Conversation>() {});
+        
+
+        return new ApiResponse<Conversation>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder taskServiceSetConversationPreferenceRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SetConversationPreferenceRequest setConversationPreferenceRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling taskServiceSetConversationPreference");
+    }
+    // verify the required parameter 'setConversationPreferenceRequest' is set
+    if (setConversationPreferenceRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'setConversationPreferenceRequest' when calling taskServiceSetConversationPreference");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/conversations/{id}/preference"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(setConversationPreferenceRequest);
+      localVarRequestBuilder.method("PUT", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param updateConversationRequest  (required)
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceUpdateConversation(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateConversationRequest updateConversationRequest) throws ApiException {
+    return taskServiceUpdateConversation(id, updateConversationRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param updateConversationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return Conversation
+   * @throws ApiException if fails to make API call
+   */
+  public Conversation taskServiceUpdateConversation(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateConversationRequest updateConversationRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<Conversation> localVarResponse = taskServiceUpdateConversationWithHttpInfo(id, updateConversationRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param updateConversationRequest  (required)
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceUpdateConversationWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateConversationRequest updateConversationRequest) throws ApiException {
+    return taskServiceUpdateConversationWithHttpInfo(id, updateConversationRequest, null);
+  }
+
+  /**
+   * 
+   * 
+   * @param id  (required)
+   * @param updateConversationRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;Conversation&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<Conversation> taskServiceUpdateConversationWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateConversationRequest updateConversationRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = taskServiceUpdateConversationRequestBuilder(id, updateConversationRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("taskServiceUpdateConversation", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<Conversation>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        Conversation responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<Conversation>() {});
+        
+
+        return new ApiResponse<Conversation>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder taskServiceUpdateConversationRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull UpdateConversationRequest updateConversationRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling taskServiceUpdateConversation");
+    }
+    // verify the required parameter 'updateConversationRequest' is set
+    if (updateConversationRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'updateConversationRequest' when calling taskServiceUpdateConversation");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/api/v1/conversations/{id}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json, application/problem+json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(updateConversationRequest);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);
     }
